@@ -1,0 +1,101 @@
+﻿@model Team_2_project.Models.HomeViewModel
+
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+    <!-- NAV BAR -->
+    
+
+    <!-- MAIN CONTENT LAYOUT -->
+    <div class="container-fluid mt-3">
+        <div class="row">
+
+            <!-- LEFT CATEGORY MENU -->
+            <div class="col-12 col-md-3">
+                <div class="category-menu">
+                    <h5 class="fw-bold mb-3">Categories</h5>
+                    <a href="#">Smart Phone</a>
+                    <a href="#">Tablet & iPad</a>
+                    <a href="#">Laptop</a>
+                    <a href="#">Smart Watch</a>
+                    <a href="#">Accessories</a>
+                    <a href="#">Computer</a>
+                    <a href="#">Home Appliances</a>
+                </div>
+            </div>
+
+            <!-- SLIDER -->
+            <div class="col-12 col-md-9">
+                <div id="mainSlider" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                        <img src="https://jamonline.ph/wp-content/uploads/2025/04/1.jpg" class="d-block w-100" />
+                        </div>
+                        <div class="carousel-item">
+                        <img src="https://i.ytimg.com/vi/HPJBbZpIzhE/hq720.jpg?sqp=-oaymwEXCK4FEIIDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCyluF4Tvrv_o_1dMZkxErAV5Ok7Q" class="d-block w-100" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- FEATURED PRODUCTS -->
+    <div class="section-title">Featured Products</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+
+
+
+
+
+        <!-- CATEGORY ICON GRID -->
+        <div class="section-title">Shop by Category</div>
+        <div class="row g-3">
+            
+        </div>
+
+        <!-- LATEST PRODUCTS -->
+    <div class="section-title">Latest Products</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.LatestProducts)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+
+
+        <!-- NEW ARRIVALS -->
+    <div class="section-title">New Arrivals</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.NewArrivals)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+
+
+        <!-- BEST SELLING -->
+    <div class="section-title">Best Selling</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.BestSelling)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+
+
+        <!-- BRANDS -->
+        <div class="section-title">Brands</div>
+        <div class="d-flex overflow-auto gap-3 pb-3">
+            
+        </div>
+
+    </div>
+
+    
