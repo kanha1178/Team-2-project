@@ -1,0 +1,24 @@
+h2 {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+.card {
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.table thead {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: #fff;
+}
+
+.btn-primary,
+.btn-warning,
+.btn-danger {
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background-color: #4f46e5;
+}
