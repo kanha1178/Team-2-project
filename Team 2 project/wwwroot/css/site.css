@@ -1,4 +1,4 @@
-html {
+﻿html {
   font-size: 14px;
 }
 
@@ -19,4 +19,470 @@ html {
 
 body {
   margin-bottom: 60px;
+}
+/* =========================
+   BRAND HOVER DROPDOWN 
+========================= */
+
+.brand-dropdown {
+    position: relative;
+}
+
+    /* Force dropdown menu visible */
+    .brand-dropdown .dropdown-menu {
+        display: block !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        background: #fff;
+        min-width: 220px;
+        padding: 8px 0;
+        margin-top: 6px;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        z-index: 9999;
+    }
+
+        /* Show on hover */
+        .brand-dropdown:hover > .dropdown-menu,
+        .brand-dropdown .dropdown-menu:hover {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Force dropdown items to show */
+        .brand-dropdown .dropdown-menu li {
+            display: block;
+        }
+
+    .brand-dropdown .dropdown-item {
+        display: block;
+        padding: 10px 20px;
+        font-size: 14px;
+        color: #000 !important; /* ? FORCE BLACK */
+        font-weight: 500; /* optional, looks nicer */
+
+        white-space: nowrap;
+    }
+
+
+        /* Hover effect */
+        .brand-dropdown .dropdown-item:hover {
+            background: #f1f5ff;
+            color: #1f7ae0;
+        }
+
+/* =========================
+   DISCOUNT PAGE
+========================= */
+
+.discount-category li a {
+    display: block;
+    padding: 6px 0;
+    color: #333;
+    font-size: 14px;
+}
+
+    .discount-category li a:hover {
+        color: #1f7ae0;
+    }
+
+.discount-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    position: relative;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+    .discount-card img {
+        max-height: 180px;
+        object-fit: contain;
+    }
+
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #1f7ae0;
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.discount-card h6 {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.discount-card .price {
+    margin-top: 6px;
+}
+
+    .discount-card .price del {
+        color: #999;
+        font-size: 13px;
+        margin-right: 6px;
+    }
+
+    .discount-card .price span {
+        font-weight: 700;
+        color: #1f7ae0;
+    }
+
+
+/* =========================
+   ALL SHOPS PAGE
+========================= */
+
+.all-shop-header {
+    background: linear-gradient(135deg, #eef5ff, #f8fbff);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.store-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: 0.25s;
+}
+
+    .store-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+.store-cover {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.store-body {
+    text-align: center;
+    padding: 15px;
+}
+
+.store-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-top: -35px;
+    border: 3px solid #fff;
+    background: #fff;
+}
+
+.rating {
+    font-size: 13px;
+    color: #666;
+}
+
+.store-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #555;
+}
+
+
+/* =========================
+   BRAND PAGE GRID FIX
+========================= */
+
+.brand-header h4 {
+    color: #000;
+    font-weight: 700;
+}
+
+/* Grid spacing */
+.brand-page .row {
+    margin-top: 20px;
+}
+
+/* Brand card */
+.brand-card {
+    background: #fff;
+    border-radius: 12px;
+    height: 160px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+    /* Hover effect */
+    .brand-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    /* Brand logo */
+    .brand-card img {
+        max-width: 100%;
+        max-height: 60px;
+        object-fit: contain;
+        margin-bottom: 10px;
+        
+        opacity: 0.85;
+        transition: 0.3s ease;
+    }
+
+    /* Logo hover */
+    .brand-card:hover img {
+        filter: none;
+        opacity: 1;
+    }
+
+    /* Brand name */
+    .brand-card span {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1f7ae0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+/* Pagination */
+.brand-pagination .page-link {
+    border-radius: 8px;
+    margin: 0 4px;
+    color: #1f7ae0;
+}
+
+.brand-pagination .active .page-link {
+    background: #1f7ae0;
+    border-color: #1f7ae0;
+    color: #fff;
+}
+
+
+#heroBanner img {
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* =========================
+   PROMO POPUP MODAL
+========================= */
+
+.promo-modal {
+    background: transparent;
+    border: none;
+    position: relative;
+    padding: 0;
+}
+
+/* Close button */
+.promo-close {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 1;
+    z-index: 10;
+    padding: 8px;
+}
+
+/* =========================
+   PROMO POPUP SIZE CONTROL
+========================= */
+
+/* Control popup width */
+#promoModal .modal-dialog {
+    max-width: 420px; /* ⬅ smaller popup */
+}
+
+/* Control image size */
+#promoModal img {
+    max-height: 50vh; /* ⬅ smaller height */
+    width: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* =========================
+   BRAND SLIDER SECTION
+========================= */
+
+.brands-wrapper {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 40px;
+    overflow: hidden;
+}
+
+/* Horizontal scroll area */
+.brands-scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+}
+
+    .brands-scroll::-webkit-scrollbar {
+        display: none; /* Chrome */
+    }
+
+/* Brand pill */
+.brand-pill {
+    min-width: 120px;
+    height: 70px;
+    background: #f6f7fb;
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+    .brand-pill img {
+        max-height: 35px;
+        max-width: 80px;
+        object-fit: contain;
+        opacity: 0.85;
+        transition: 0.3s;
+    }
+
+    /* Hover effect */
+    .brand-pill:hover {
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+        .brand-pill:hover img {
+            opacity: 1;
+        }
+
+/* Arrows */
+.brand-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #1f7ae0;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .brand-arrow.left {
+        left: 5px;
+    }
+
+    .brand-arrow.right {
+        right: 5px;
+    }
+
+    .brand-arrow:hover {
+        background: #155bb5;
+    }
+/* USER ICON */
+.user-icon {
+    width: 38px;
+    height: 38px;
+    background: #f1f3f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 18px;
+}
+
+/* DROPDOWN */
+.user-dropdown {
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 6px 0;
+    min-width: 160px;
+}
+
+    .user-dropdown .dropdown-item {
+        padding: 10px 16px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+    }
+
+        .user-dropdown .dropdown-item:hover {
+            background: #f5f7fa;
+        }
+.icon-btn {
+    color: #222;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+    .icon-btn:hover {
+        color: #1f7ae0;
+    }
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #000;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.dropdown-menu {
+    min-width: 160px;
+    border-radius: 10px;
+}
+
+
+.icon-btn {
+    font-size: 20px;
+    color: #111;
+    text-decoration: none;
+    position: relative;
+}
+
+    .icon-btn:hover {
+        color: #1f7ae0;
+    }
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #000;
+    color: #fff;
+    font-size: 11px;
+    border-radius: 50%;
+    padding: 2px 6px;
 }

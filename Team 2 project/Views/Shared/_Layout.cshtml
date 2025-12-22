@@ -1,310 +1,553 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - Tech Shop</title>
+    
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@ViewData["Title"] - Tech Shop</title>
 
-    <!-- Bootstrap & Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Bootstrap CSS (ONLY ONE VERSION) -->
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+
+        <!-- Site CSS (MUST be AFTER Bootstrap) -->
+        <link rel="stylesheet" href="~/css/site.css" />
     <style>
+
         body {
-
-            background: #f5f7fa;
-
-        }
-        /* ===== Category Menu ===== */
-        .category-menu {
-            width: 260px;
-            background: #fff;
-            border-radius: 8px;
-            padding: 15px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            background: #f6f7fb;
+            font-family: Segoe UI, sans-serif;
         }
 
-            .category-menu a {
-                text-decoration: none;
-                display: block;
-                padding: 10px 0;
-                color: #333;
-                border-bottom: 1px solid #eee;
+        a {
+            text-decoration: none;
+        }
+
+        .top-info {
+            font-size: 14px;
+            background: #f8f9fa;
+            padding: 6px 0;
+        }
+
+        .nav-blue {
+            background: #1f7ae0;
+        }
+
+            .nav-blue a {
+                color: white !important;
+                font-weight: 500;
             }
 
-                .category-menu a:hover {
-                    color: #0d6efd;
+        .search-box input {
+            border-radius: 25px 0 0 25px;
+        }
+
+        .search-box button {
+            border-radius: 0 25px 25px 0;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+            .sidebar a {
+                display: block;
+                padding: 8px;
+                color: #333;
+            }
+
+                .sidebar a:hover {
+                    color: #1f7ae0;
                 }
 
-        /* ===== Carousel Image ===== */
-        .carousel img {
-            height: 360px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        /* ===== Section Titles ===== */
         .section-title {
-            font-size: 24px;
             font-weight: 700;
-            margin: 25px 0 15px 0;
-        }
-
-
-        .category-menu {
-            width: 260px;
-            background: #fff;
-            border-radius: 8px;
-            padding: 15px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            font-size: 22px;
         }
 
         .product-card {
-            background: #fff;
+            background: white;
             border-radius: 12px;
             padding: 15px;
             text-align: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            transition: 0.2s;
+            transition: .3s;
+            height: 100%;
         }
 
             .product-card:hover {
-                transform: translateY(-5px);
+                transform: translateY(-6px);
+                box-shadow: 0 10px 25px rgba(0,0,0,.1);
             }
 
-        .brand-logo {
-            height: 80px;
-            object-fit: contain;
-            padding: 15px;
-        }
+            .product-card img {
+                max-height: 160px;
+                object-fit: contain;
+            }
 
-        .section-title {
-            font-size: 24px;
+        .price {
+            color: #1f7ae0;
             font-weight: 700;
-            margin: 25px 0 15px 0;
         }
 
-        .nav-link.active {
-            color: #0d6efd !important;
-            position: relative;
+        .brand img {
+            max-height: 45px;
+            opacity: .7;
+            filter: grayscale(1);
         }
 
-            .nav-link.active::after {
-                content: "";
-                position: absolute;
-                left: 0;
-                bottom: -6px;
-                width: 100%;
-                height: 2px;
-                background-color: #0d6efd;
+            .brand img:hover {
+                opacity: 1;
+                filter: none;
             }
-
-        .dropdown-menu {
-            border-radius: 10px;
-            padding: 8px 0;
-        }
-
-        .dropdown-item {
-            padding: 8px 20px;
-        }
-
-            .dropdown-item:hover {
-                background-color: #f1f5ff;
-            }
-        /* ===== Hover Dropdown (no media, no keyframes) ===== */
-        .nav-item.dropdown .dropdown-menu {
-            display: block;
-            opacity: 0;
-            transform: translateY(8px);
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .nav-item.dropdown:hover .dropdown-menu {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-        /* ===== Search Bar UX ===== */
-        .navbar form input[type="search"] {
-            transition: box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-            .navbar form input[type="search"]:focus {
-                border-color: #0d6efd;
-                box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
-            }
-
-        .navbar form button {
-            padding-left: 20px;
-            padding-right: 20px;
-        }
-
-
-
     </style>
 </head>
 
 <body>
 
-    <!-- NAV BAR -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
-        <div class="container-fluid">
+    <!-- TOP INFO -->
+    <div class="top-info">
+        <div class="container d-flex justify-content-between">
+            <div><i class="bi bi-telephone"></i> +85517935151</div>
+            <div>USD $ | English</div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="container py-3">
+        <div class="row align-items-center">
 
             <!-- LOGO -->
-            <a class="navbar-brand fw-bold me-4" href="/">Tech Shop</a>
+            <div class="col-md-3 fw-bold text-primary fs-4">
+                NIKA
+            </div>
 
-            <!-- MOBILE TOGGLE -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse align-items-center" id="mainNavbar">
-
-                <!-- SEARCH BAR -->
-                <form class="d-none d-md-flex flex-grow-1 mx-lg-4">
-                    <input class="form-control rounded-start-pill" type="search" placeholder="Search for items..." />
-                    <button class="btn btn-primary rounded-end-pill">
-                        <i class="fa fa-search"></i>
+            <!-- SEARCH -->
+            <div class="col-md-6">
+                <div class="input-group search-box">
+                    <input class="form-control" placeholder="Search for items..." />
+                    <button class="btn btn-primary">
+                        <i class="bi bi-search"></i>
                     </button>
-                </form>
-
-                <!-- MENU LINKS -->
-                <ul class="navbar-nav mx-lg-4 gap-4 align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
-                           asp-controller="Home" asp-action="Index">
-                            Home
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link fw-semibold dropdown-toggle @(ViewContext.RouteData.Values["controller"]?.ToString() == "Brand" ? "active" : "")"
-                           href="#"
-                           role="button"
-                           data-bs-toggle="dropdown"
-                           aria-expanded="false">
-                            Brand
-                        </a>
-
-                        <ul class="dropdown-menu shadow-sm">
-                            <li>
-                                <a class="dropdown-item" asp-controller="Brand" asp-action="Index">
-                                    All Brands
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Apple
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Samsung
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Asus
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold @(ViewContext.RouteData.Values["controller"]?.ToString() == "Discount" ? "active" : "")"
-                           asp-controller="Discount" asp-action="Index">
-                            Discount Products
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link fw-semibold @(ViewContext.RouteData.Values["controller"]?.ToString() == "Shop" ? "active" : "")"
-                           asp-controller="Shop" asp-action="Index">
-                            All Shops
-                        </a>
-                    </li>
-                </ul>
-
-
-
-
-                <!-- RIGHT SIDE ICONS + DROPDOWNS -->
-                <div class="d-flex align-items-center gap-3">
-
-                    <!-- CURRENCY -->
-                    <div class="dropdown">
-                        <a class="dropdown-toggle text-dark text-decoration-none small" href="#" data-bs-toggle="dropdown">
-                            USD $
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item">USD $</a></li>
-                            <li><a class="dropdown-item">KHR ៛</a></li>
-                            <li><a class="dropdown-item">THB ฿</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- LANGUAGE -->
-                    <div class="dropdown">
-                        <a class="dropdown-toggle text-dark text-decoration-none small" href="#" data-bs-toggle="dropdown">
-                            <img src="https://flagcdn.com/16x12/us.png" class="me-1" /> English
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li>
-                                <a class="dropdown-item">
-                                    <img src="https://flagcdn.com/16x12/kh.png" class="me-1" /> Khmer
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item">
-                                    <img src="https://flagcdn.com/16x12/cn.png" class="me-1" /> Chinese
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- FAVORITE -->
-                    <a href="#" class="text-dark position-relative">
-                        <i class="fa-regular fa-heart fs-5"></i>
-                    </a>
-
-                    <!-- ACCOUNT -->
-                    <div class="dropdown">
-                        <a href="#" class="text-dark dropdown-toggle" data-bs-toggle="dropdown">
-                            <i class="fa-regular fa-user fs-5"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item">Sign In</a></li>
-                            <li><a class="dropdown-item">Sign Up</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- CART -->
-                    <a href="#" class="text-dark position-relative">
-                        <i class="fa-solid fa-cart-shopping fs-5"></i>
-                        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
-                    </a>
-
                 </div>
             </div>
+
+            <!-- ICONS (RIGHT SIDE) -->
+            <div class="col-md-3 d-flex justify-content-end align-items-center gap-3">
+
+                <!-- HEART -->
+                <a href="#" class="icon-btn">
+                    <i class="bi bi-heart"></i>
+                </a>
+
+                <!-- USER -->
+                <div class="dropdown">
+                    <a href="#" class="icon-btn dropdown-toggle"
+                       data-bs-toggle="dropdown">
+                        <i class="bi bi-person"></i>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                        <li>
+                            <a class="dropdown-item" href="/Account/Login">
+                                <i class="bi bi-box-arrow-in-right me-2"></i> Sign in
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/Account/Register">
+                                <i class="bi bi-person-plus me-2"></i> Sign up
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CART -->
+                <a href="#" class="icon-btn position-relative">
+                    <i class="bi bi-cart"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+    <!-- RIGHT SIDE ICONS + DROPDOWNS -->
+    <div class="d-flex align-items-center gap-3">
+    </div>
+    <!-- NAVBAR -->
+    <nav class="navbar nav-blue navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand text-white" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-grid"></i> Categories
+            </a>
+
+            <ul class="navbar-nav ms-4">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+
+                <li class="nav-item dropdown brand-dropdown position-relative">
+                    <a class="nav-link" href="#">
+                        Brand
+                    </a>
+
+                    <ul class="dropdown-menu shadow-sm">
+                        <li>
+                            <a class="dropdown-item" asp-controller="Brand" asp-action="Index">
+                                All Brands
+                            </a>
+                        </li>
+                        <li><a class="dropdown-item" href="#">Apple</a></li>
+                        <li><a class="dropdown-item" href="#">Samsung</a></li>
+                        <li><a class="dropdown-item" href="#">Asus</a></li>
+                        <li><a class="dropdown-item" href="#">Acer</a></li>
+                        <li><a class="dropdown-item" href="#">Dell</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"
+                       asp-controller="Discount"
+                       asp-action="Index">
+                        Discounted Products
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Shop" asp-action="Index">All Shops</a>
+                </li>
+
+            </ul>
         </div>
     </nav>
-
-
-
     <!-- PAGE CONTENT -->
     <main>
         @RenderBody()
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-top mt-5 py-3 text-center small">
-        © 2025 Tech Shop. All Rights Reserved.
-    </footer>
+    <footer class="site-footer mt-5">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- TOP INFO BOXES -->
+        <div class="container py-5">
+            <div class="row text-center g-4">
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <i class="bi bi-buildings"></i>
+                        <h6>About us</h6>
+                        <p>Know about our company more.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <i class="bi bi-headset"></i>
+                        <h6>Contact Us</h6>
+                        <p>We are Here to Help</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <i class="bi bi-question-circle"></i>
+                        <h6>FAQ</h6>
+                        <p>Get all Answers</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MAIN FOOTER -->
+        <div class="footer-main">
+            <div class="container py-5">
+
+                <div class="row g-4">
+
+                    <!-- DOWNLOAD APP -->
+                    <div class="col-lg-3">
+                        <h6>DOWNLOAD OUR APP</h6>
+                        <img src="/images/appstore.png" class="store-badge">
+                        <img src="/images/googleplay.png" class="store-badge">
+                    </div>
+
+                    <!-- SPECIAL -->
+                    <div class="col-lg-3">
+                        <h6>SPECIAL</h6>
+                        <ul>
+                            <li>Featured Products</li>
+                            <li>Latest Products</li>
+                            <li>Best Selling Products</li>
+                            <li>Top Rated Products</li>
+                        </ul>
+                    </div>
+
+                    <!-- ACCOUNT -->
+                    <div class="col-lg-3">
+                        <h6>ACCOUNT & SHIPPING INFO</h6>
+                        <ul>
+                            <li>Profile Info</li>
+                            <li>Wish List</li>
+                            <li>Track Order</li>
+                            <li>Refund Policy</li>
+                            <li>Return Policy</li>
+                            <li>Cancellation Policy</li>
+                        </ul>
+                    </div>
+
+                    <!-- NEWSLETTER -->
+                    <div class="col-lg-3">
+                        <h6>NEWSLETTER</h6>
+                        <p>Subscribe to our new channel to get latest updates</p>
+                        <div class="newsletter-box">
+                            <input type="email" placeholder="Your Email Address">
+                            <button>Subscribe</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <!-- CONTACT INFO -->
+                <div class="row text-center text-lg-start align-items-center g-3">
+
+                    <div class="col-lg-4">
+                        <strong>Start A Conversation</strong><br>
+                        📞 +85517935151<br>
+                        ✉ info@nika2u.com
+                    </div>
+
+                    <div class="col-lg-4 text-lg-center">
+                        🎫 Support ticket
+                    </div>
+
+                    <div class="col-lg-4">
+                        📍 Street 310, #450 BKK3, BKK Phnom Penh
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="footer-bottom">
+            <div class="container d-flex justify-content-between align-items-center">
+                <span>Nika © 2025</span>
+                <div class="footer-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy policy</a>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <style>
+        /* =========================
+                           FOOTER COLOR STYLES
+                        ========================= */
+
+        /* TOP INFO CARDS */
+        .info-box {
+            background: linear-gradient(180deg, #ffffff, #f3f7fb);
+            border-left: 4px solid #1f7ae0;
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+            .info-box i {
+                font-size: 32px;
+                color: #1f7ae0;
+                margin-bottom: 10px;
+            }
+
+            .info-box h6 {
+                color: #1f4966;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            .info-box p {
+                color: #6c757d;
+                margin: 0;
+            }
+
+            .info-box:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            }
+
+        /* MAIN FOOTER */
+        .footer-main {
+            background: linear-gradient(180deg, #1f4966, #183b53);
+            color: #ffffff;
+        }
+
+            /* FOOTER TITLES */
+            .footer-main h6 {
+                color: #ffffff;
+                font-weight: 600;
+                margin-bottom: 16px;
+                position: relative;
+            }
+
+                .footer-main h6::after {
+                    content: "";
+                    width: 32px;
+                    height: 2px;
+                    background: #1f7ae0;
+                    display: block;
+                    margin-top: 6px;
+                }
+
+            /* FOOTER LINKS */
+            .footer-main ul {
+                padding: 0;
+                list-style: none;
+            }
+
+                .footer-main ul li {
+                    color: #d9e4ec;
+                    margin-bottom: 8px;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+
+                    .footer-main ul li:hover {
+                        color: #4da3ff;
+                        transform: translateX(5px);
+                    }
+
+        /* APP STORE BADGES */
+        .store-badge {
+            width: 140px;
+            display: block;
+            margin: 8px 0;
+        }
+
+        /* NEWSLETTER */
+        .newsletter-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+            .newsletter-box input {
+                flex: 1;
+                padding: 10px;
+                border-radius: 6px;
+                border: none;
+                outline: none;
+            }
+
+            .newsletter-box button {
+                background: #1f7ae0;
+                color: #ffffff;
+                border: none;
+                padding: 10px 16px;
+                border-radius: 6px;
+                font-weight: 600;
+                transition: background 0.2s ease;
+            }
+
+                .newsletter-box button:hover {
+                    background: #1665c1;
+                }
+
+        /* DIVIDER */
+        .footer-main hr {
+            border-color: rgba(255,255,255,0.15);
+            margin: 30px 0;
+        }
+
+        /* BOTTOM BAR */
+        .footer-bottom {
+            background: #16384f;
+            color: #ffffff;
+            padding: 15px 0;
+        }
+
+        .footer-links a {
+            color: #ffffff;
+            margin-left: 15px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+            .footer-links a:hover {
+                color: #4da3ff;
+            }
+
+    </style>
+    
+
+    <!-- PROMO POPUP MODAL -->
+    <div class="modal fade" id="promoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content promo-modal">
+
+                <button type="button" class="btn-close promo-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/iphone-14-sale-design-template-e56d55958277c16f3e3ca79699362391_screen.jpg?ts=1663790268"
+                     class="img-fluid rounded"
+                     alt="Promotion Banner">
+            </div>
+        </div>
+    </div>
+
+
+    
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // If popup has NOT been shown in this browser session
+            if (!sessionStorage.getItem("promoShown")) {
+
+                var modalEl = document.getElementById('promoModal');
+                if (modalEl) {
+                    var promoModal = new bootstrap.Modal(modalEl);
+                    promoModal.show();
+
+                    // Mark popup as shown for this session
+                    sessionStorage.setItem("promoShown", "true");
+                }
+            }
+
+        });
+    </script>
+
+
+    <script>
+        const featuredScroll = document.getElementById("featuredScroll");
+
+        function scrollFeatured(direction) {
+            featuredScroll.scrollBy({
+                left: direction * 300,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
 </body>
 </html>
