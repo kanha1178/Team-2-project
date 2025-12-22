@@ -41,9 +41,5 @@ public class HomeSystem : Controller
     {
         return View();
     }
-    // [Route("Order")]
-    // public IActionResult Order(){
-    //     return View(0)
-    // }
 }
 }

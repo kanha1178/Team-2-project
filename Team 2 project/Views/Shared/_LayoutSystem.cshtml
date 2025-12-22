@@ -14,7 +14,6 @@
     <meta property="og:description" content="Clean and modern admin dashboard template built with Bootstrap 5">
     <meta property="og:type" content="website">
     
- 
     <link rel="icon" type="image/svg+xml" href="./assets/favicon-CvUZKS4z.svg">
     <link rel="icon" type="image/png" href="./assets/favicon-B_cwPWBd.png">
     
@@ -40,18 +39,59 @@
 <link rel="stylesheet" crossorigin href="~/assets/main-DLfE7m78.css">
 </head>
 <style>
-.layout-wrapper {
+.layout-wrapper,
+.admin-wrapper {
     display: flex;
     min-height: 100vh;
 }
-#main-content {
-    flex: 1;               
-    padding: 20px;
- 
-    position: relative;
-    z-index: 1;            
+
+.admin-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    transition: width 0.3s ease;
 }
+
+.sidebar-collapsed .admin-sidebar {
+    width: 80px;
+}
+
+#main-content {
+    flex: 1;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+    margin-left: 250px;
+}
+.sidebar-collapsed #main-content {
+    margin-left: 80px; 
+}
+/* Prevent dashboard jumping */
+.dashboard-page {
+    width: 100%;
+}
+
+/* Smooth sidebar-content transition */
+#main-content {
+    transition: margin-left 0.3s ease;
+}
+
+/* Sidebar sizes */
+:root {
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 80px;
+}
+
+/* Default */
+#main-content {
+    margin-left: var(--sidebar-width);
+}
+
+/* Collapsed */
+.sidebar-collapsed #main-content {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
 </style>
+
 <body data-page="dashboard" class="admin-layout">
     <!-- Loading Screen -->
     <div id="loading-screen" class="loading-screen">
@@ -63,8 +103,7 @@
     </div>
    
     <div class="admin-wrapper" id="admin-wrapper">
-        
-        
+
         <header class="admin-header">
             <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
                 <div class="container-fluid">
@@ -73,8 +112,7 @@
                         <img src="data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3c!--%20Background%20circle%20for%20the%20M%20--%3e%3ccircle%20cx='16'%20cy='16'%20r='16'%20fill='url(%23logoGradient)'/%3e%3c!--%20Centered%20Letter%20M%20--%3e%3cpath%20d='M10%2024V8h2.5l2.5%206.5L17.5%208H20v16h-2V12.5L16.5%2020h-1L14%2012.5V24H10z'%20fill='white'%20font-weight='700'/%3e%3c!--%20Gradient%20definition%20--%3e%3cdefs%3e%3clinearGradient%20id='logoGradient'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3e%3cstop%20offset='0%25'%20style='stop-color:%236366f1;stop-opacity:1'%20/%3e%3cstop%20offset='100%25'%20style='stop-color:%238b5cf6;stop-opacity:1'%20/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e" alt="Logo" height="32" class="d-inline-block align-text-top me-2">
                         <h1 class="h4 mb-0 fw-bold text-primary">Metis</h1>
                     </a>
-
-                   
+ 
                     <div class="search-container flex-grow-1 mx-4" x-data="searchComponent">
                         <div class="position-relative">
                             <input type="search" 
@@ -165,7 +203,6 @@
                 </div>
             </nav>
         </header>
-
         <aside class="admin-sidebar" id="admin-sidebar">
             <div class="sidebar-content">
                 <nav class="sidebar-nav" id="sidebarMenu">
@@ -174,8 +211,8 @@
                     <a class="nav-link"
                        data-menu="dashboard"
                        asp-controller="HomeSystem"
-                       asp-action="Index">
-                        <i class="bi bi-speedometer2"></i>
+                       asp-action="Index" style="posisti">
+                        <i data-v-e065371e="" class="fas fa-chart-pie text-danger"></i>
                         <span>Dashboard</span>
                     </a>
                 </li>
@@ -185,34 +222,32 @@
             href="#peopleMenu"
             role="button"
             aria-expanded="false">
-                <i class="fa-solid fa-people-line"></i>
+                <i data-v-e065371e="" class="fas fa-user-friends text-primary"></i>
                 <span>People</span>
                 <i class="bi bi-chevron-down ms-auto"></i>
             </a>
-
             <div class="collapse" id="peopleMenu">
                 <ul class="nav nav-submenu">
 
                     <li class="nav-item">
-                        <a class="nav-link"
-                        asp-controller="HomeSystem"
-                        asp-action="User"
-                        data-menu="people">
-                            <i class="bi bi-people"></i>
-                            User
-                        </a>
-                    </li>
+                       <a class="nav-link"
+                            asp-controller="HomeSystem"
+                            asp-action="User"
+                            data-title="User"
+                            onclick="return openTabFromLink(this)">
+                            <i class="fas fa-user-check text-primary"></i> User
+                         </a>
 
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link"
                         asp-controller="HomeSystem"
                         asp-action="Customer"
                         data-menu="people">
-                            <i class="fa-regular fa-user"></i>
+                            <i data-v-e065371e="" class="fas fa-users-cog text-primary"></i>
                             Customer
                         </a>
                     </li>
-
                     <li class="nav-item">
                         <a class="nav-link"
                         asp-controller="HomeSystem"
@@ -222,19 +257,18 @@
                             Supplier
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link"
-                        asp-controller="HomeSystem"
-                        asp-action="Employee"
-                        data-menu="people">
-                            <i class="fa-regular fa-address-book"></i>
-                            Employee
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </li>
-                        <!-- Other menus -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                            asp-controller="HomeSystem"
+                            asp-action="Employee"
+                            data-menu="people">
+                                <i class="fa-regular fa-address-book"></i>
+                                Employee
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
                         <li class="nav-item">
                             <a class="nav-link" data-menu="category"
                             asp-controller="HomeSystem" asp-action="Category">
@@ -259,7 +293,7 @@
                         <li class="nav-item">
                           
                             <a class="nav-link" asp-controller="HomeSystem" asp-action="Order">
-                                 <i class="bi bi-window"></i>
+                                 <i data-v-e065371e="" class="fas fa-money-bill-wave text-primary"></i>
                                     <span>Orders</span>
                              </a>
                         </li>
@@ -277,78 +311,19 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="./forms.html">
-                                <i class="bi bi-ui-checks"></i>
+                               <i data-v-e065371e="" class="fas fa-chart-bar text-primary"></i>
                                 <span>Report</span>
                                
                             </a>
                         </li>
-                        <!-- <li class="nav-item">
-                            <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#elementsSubmenu" aria-expanded="false">
-                                <i class="bi bi-puzzle"></i>
-                                <span>Elements</span>
-                                <span class="badge bg-primary rounded-pill me-2">New</span>
-                                <i class="bi bi-chevron-down ms-auto"></i>
-                            </a>
-                            <div class="collapse" id="elementsSubmenu">
-                                <ul class="nav nav-submenu">
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements.html">
-                                            <i class="bi bi-grid"></i>
-                                            <span>Overview</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-buttons.html">
-                                            <i class="bi bi-square"></i>
-                                            <span>Buttons</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-alerts.html">
-                                            <i class="bi bi-exclamation-triangle"></i>
-                                            <span>Alerts</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-badges.html">
-                                            <i class="bi bi-award"></i>
-                                            <span>Badges</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-cards.html">
-                                            <i class="bi bi-card-text"></i>
-                                            <span>Cards</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-modals.html">
-                                            <i class="bi bi-window"></i>
-                                            <span>Modals</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-forms.html">
-                                            <i class="bi bi-ui-checks"></i>
-                                            <span>Forms</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="./elements-tables.html">
-                                            <i class="bi bi-table"></i>
-                                            <span>Tables</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </li>
-                        -->                    
+                                         
                     </ul>
                 </nav>
             </div>
         </aside>
   <main id="main-content">
     @RenderBody()
+
 </main>
 
         <!-- Floating Hamburger Menu -->
@@ -497,6 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('sidebar-collapsed', isCollapsed);
     });
 });
+
 document.addEventListener('DOMContentLoaded', () => {
     const links = document.querySelectorAll('#sidebarMenu .nav-link');
 
@@ -537,7 +513,6 @@ document.addEventListener('DOMContentLoaded', () => {
         '/homesystem/supplier',
         '/homesystem/employee'
     ];
-
     if (peoplePages.some(p => currentUrl.includes(p))) {
         const peopleMenu = document.getElementById('peopleMenu');
         const peopleToggle = document.querySelector('a[href="#peopleMenu"]');
@@ -549,6 +524,41 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+function openTabFromLink(link) {
+    const title = link.getAttribute("data-title");
+    const url = link.getAttribute("href");
+    const tabId = title.replace(/\s+/g, '-').toLowerCase();
+
+    // If tab exists, activate it
+    if (document.getElementById(`tab-${tabId}`)) {
+        new bootstrap.Tab(document.getElementById(`tab-${tabId}-tab`)).show();
+        return false;
+    }
+    // Create tab header
+    const tabHeader = document.createElement('li');
+    tabHeader.className = 'nav-item';
+    tabHeader.innerHTML = ` <a class="nav-link" id="tab-${tabId}-tab" data-bs-toggle="tab" href="#tab-${tabId}" role="tab"> ${title} <button class="btn-close ms-2" onclick="closeTab('${tabId}')"></button> </a> `;
+    document.getElementById('dynamicTabs').appendChild(tabHeader);
+
+    // Create tab content
+    const tabPane = document.createElement('div');
+    tabPane.className = 'tab-pane fade';
+    tabPane.id = `tab-${tabId}`;
+    tabPane.setAttribute('role', 'tabpanel');
+    tabPane.innerHTML = `<div class="text-center p-5">Loading...</div>`;
+    document.getElementById('tabContent').appendChild(tabPane);
+    // Load content via AJAX
+    $.get(url, function (data) {
+        tabPane.innerHTML = data;
+        new bootstrap.Tab(document.getElementById(`tab-${tabId}-tab`)).show();
+    });
+
+    return false;
+}
+function closeTab(tabId) {
+    document.getElementById(`tab-${tabId}-tab`).parentElement.remove();
+    document.getElementById(`tab-${tabId}`).remove();
+}
 </script>
 </body>
 </html> 
