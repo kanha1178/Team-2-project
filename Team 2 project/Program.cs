@@ -20,14 +20,23 @@ namespace Team_2_project
             }
 
             app.UseHttpsRedirection();
+
+            // Serve static files (CSS, JS, images) from wwwroot
             app.UseStaticFiles();
 
             app.UseRouting();
 
             app.UseAuthorization();
 
-            app.MapControllerRoute(
+            // ===== System / Admin Module Routes =====
+           app.MapControllerRoute(
                 name: "default",
+                pattern: "{controller=HomeSystem}/{action=Index}/{id?}"
+            );
+
+            // Optionally, fallback route
+            app.MapControllerRoute(
+                name: "fallback",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.Run();

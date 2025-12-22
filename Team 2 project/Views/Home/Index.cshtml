@@ -1,6 +1,6 @@
 ﻿@{
     ViewData["Title"] = "assignment ASP";
-    
+
 }
 
 <!DOCTYPE html>
@@ -18,12 +18,12 @@
         body {
             background: #f6f7fb;
             font-family: Segoe UI, sans-serif;
-        }
+}
 
         a {
             text-decoration: none;
         }
-
+    
         .top-info {
             font-size: 14px;
             background: #f8f9fa;
@@ -121,7 +121,7 @@
                 <a>PC Accessories</a>
                 <a>Apple Accessories</a>
                 <a>Phone Accessories</a>
-            </div>
+                </div>
 
             <!-- BANNER -->
             <div class="col-md-9">
@@ -132,12 +132,12 @@
                         <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="0" class="active"></button>
                         <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="1"></button>
                         <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="2"></button>
-                    </div>
+            </div>
 
                     <!-- SLIDES -->
                     <div class="carousel-inner rounded">
 
-						<div class="carousel-item active">
+                        <div class="carousel-item active">
 							<img src="https://etimg.etb2bimg.com/photo/99668028.cms"
                             
                                  class="d-block w-100"
@@ -154,9 +154,9 @@
                             <img src="https://news.lenovo.com/wp-content/uploads/2023/01/lenovo-mlr-member-celebration-event-f1-facebook-1200x630px-copy.jpg"
                                  class="d-block w-100"
                                  alt="Slide 3">
-                        </div>
-
                     </div>
+
+                </div>
 
                     <!-- CONTROLS -->
                     <button class="carousel-control-prev" type="button" data-bs-target="#heroBanner" data-bs-slide="prev">
@@ -167,8 +167,8 @@
                         <span class="carousel-control-next-icon"></span>
                     </button>
 
-                </div>
             </div>
+        </div>
 
 
         </div>
@@ -178,8 +178,13 @@
     <div class="container mt-5">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="section-title">Featured Products</div>
-        </div>
+    <div class="section-title">Featured Products</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
 
         <div class="carousel-wrapper position-relative">
 
@@ -198,7 +203,7 @@
                 </button>
 
                 <div class="carousel-inner">
-
+            
                     <!-- SLIDE 1 -->
                     <div class="carousel-item active">
                         <div class="row g-4">
@@ -208,7 +213,7 @@
                                     <img src="data:image/jpeg;base64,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" class="img-fluid mb-2">
                                     <p>Oppo Find X9 Pro 5G</p>
                                     <div class="price">$1,xxx.xx</div>
-                                </div>
+        </div>
                             </div>
 
                             <div class="col-lg-3 col-md-6 col-sm-12">
@@ -404,12 +409,17 @@
     </div>
 
 
-    <!-- LATEST PRODUCTS -->
+        <!-- LATEST PRODUCTS -->
     <div class="container mt-5">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="section-title">Latest Products</div>
-        </div>
+    <div class="section-title">Latest Products</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.LatestProducts)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
 
         <div class="carousel-wrapper position-relative">
 
@@ -517,12 +527,17 @@
     </div>
 
 
-    <!-- NEW ARRIVALS -->
+        <!-- NEW ARRIVALS -->
     <div class="container mt-5">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="section-title">New Arrivals</div>
-        </div>
+    <div class="section-title">New Arrivals</div>
+    <div class="d-flex overflow-auto gap-3 pb-3">
+        @foreach (var product in Model.NewArrivals)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
 
         <div class="carousel-wrapper position-relative">
 
@@ -635,7 +650,7 @@
         <div class="row">
 
             <div class="col-md-6">
-                <div class="section-title">Best Selling</div>
+    <div class="section-title">Best Selling</div>
                 <div class="product-card mt-3">
                     <img src="https://via.placeholder.com/150">
                     <div class="price">$880</div>
@@ -1564,7 +1579,7 @@
                                 <p>Power Bank 20,000mAh</p>
                                 <div class="price">$49</div>
                             </div>
-                        </div>
+    </div>
 
                         <div class="col-lg-3 col-md-4 col-sm-6">
                             <div class="product-card text-center">
@@ -1581,15 +1596,15 @@
                                 <div class="price">$29</div>
                             </div>
                         </div>
-
-                    </div>
+            
+        </div>
                 </div>
 
-            </div>
+    </div>
         </div>
     </div>
-    
 
+    
 
 
 
